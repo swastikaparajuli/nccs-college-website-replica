@@ -1,0 +1,304 @@
+
+{% extends 'website/base.html' %}
+
+{% block title %}Facilities | NCCS College{% endblock %}
+
+{% block content %}
+
+<style>
+    .facilities-section {
+        padding: 40px 0;
+        background: #f8f7fb;
+    }
+
+    .facilities-heading {
+        color: #6041a0;
+        font-weight: 700;
+        font-size: 27px;
+        margin-bottom: 8px;
+    }
+
+    .facility-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        height: 100%;
+        box-shadow: 0 3px 14px rgba(0,0,0,.055);
+        border: 1px solid #eeeaf5;
+        transition: .25s ease;
+    }
+
+    .facility-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(96,65,160,.13);
+    }
+
+    .facility-image {
+        overflow: hidden;
+    }
+
+    .facility-card img {
+        width: 100%;
+        height: 185px;
+        object-fit: cover;
+        display: block;
+        transition: transform .3s ease;
+    }
+
+    .facility-card:hover img {
+        transform: scale(1.035);
+    }
+
+    .facility-content {
+        padding: 17px 19px 20px;
+    }
+
+    .facility-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #eee7ff;
+        color: #6041a0;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .facility-content h3 {
+        color: #6041a0;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: 10px;
+    }
+
+    .facility-content p {
+        color: #666;
+        font-size: 13px;
+        line-height: 1.75;
+        text-align: justify;
+        margin: 0;
+    }
+
+    @media (max-width: 767px) {
+        .facilities-section {
+            padding: 30px 0;
+        }
+
+        .facilities-heading {
+            font-size: 23px;
+        }
+
+        .facility-card img {
+            height: 190px;
+        }
+
+        .facility-content {
+            padding: 16px;
+        }
+    }
+</style>
+
+
+
+
+
+<!-- FACILITIES -->
+
+<section class="facilities-section">
+
+    <div class="container">
+
+        <div class="text-center mb-4">
+            <h2 class="facilities-heading">Facilities at NCCS</h2>
+            <p class="text-muted small">
+                Facilities that support learning, creativity and
+                the all-round development of our students.
+            </p>
+        </div>
+
+        <div class="row g-3">
+
+
+            <!-- 01 ALL ROUND DEVELOPMENT -->
+
+            <div class="col-lg-6">
+                <div class="facility-card">
+
+                    <div class="facility-image">
+                        <img src="https://nccs.edu.np/images/college/facility/allrounder.jpg"
+                             alt="Sports and all-round development at NCCS">
+                    </div>
+
+                    <div class="facility-content">
+                        <span class="facility-number">01</span>
+
+                        <h3>Be All rounder at NCCS</h3>
+
+                        <p>
+                            Its belief in "all-round development makes
+                            efficient product" has initiated NCCS to
+                            install different sporting sites within its
+                            own complex which includes both indoor and
+                            outdoor games. Basketball, cricket, pool,
+                            table-tennis are few to be mentioned here.
+                            Elocution, public speaking, group-discussion,
+                            debate and seminars held within the complex
+                            will lead the student to be a step ahead
+                            among other competitors in any aspect of
+                            their life.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- 02 COMPUTER LAB -->
+
+            <div class="col-lg-6">
+                <div class="facility-card">
+
+                    <div class="facility-image">
+                        <img src="https://nccs.edu.np/images/college/facility/computerlab.jpg"
+                             alt="Computer laboratory and hotel management facilities">
+                    </div>
+
+                    <div class="facility-content">
+                        <span class="facility-number">02</span>
+
+                        <h3>High-tech Hotel Management & cozy computer lab</h3>
+
+                        <p>
+                            Specialized training kitchens and restaurants,
+                            bakery and confectionery labs, housekeeping
+                            lab and training guest room facilities,
+                            front office lab, computer lab with latest
+                            technology, audio visual facilities etc.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- 03 LIBRARY -->
+
+            <div class="col-lg-6">
+                <div class="facility-card">
+
+                    <div class="facility-image">
+                        <img src="https://nccs.edu.np/images/college/facility/facility-file.jpg"
+                             alt="NCCS library facilities">
+                    </div>
+
+                    <div class="facility-content">
+                        <span class="facility-number">03</span>
+
+                        <h3>Library at home and college</h3>
+
+                        <p>
+                            We are more ahead of others by following
+                            closely with today's technology. NCCS offers
+                            both online and traditional library with
+                            rich resources of information. Logon and
+                            access the resources from anywhere on its
+                            website or borrow a book from the library.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- 04 INNOVATION -->
+
+            <div class="col-lg-6">
+                <div class="facility-card">
+
+                    <div class="facility-image">
+                        <img src="https://nccs.edu.np/images/college/facility/inovation.jpg"
+                             alt="Innovation and research at NCCS">
+                    </div>
+
+                    <div class="facility-content">
+                        <span class="facility-number">04</span>
+
+                        <h3>Innovation is what matters</h3>
+
+                        <p>
+                            "Research and development leads to innovation"
+                            that is what our students are capable of.
+                            In the research wing of the students',
+                            students utilize their knowledge gathered
+                            to be the leaders.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- 05 NCCS ONLINE -->
+
+            <div class="col-lg-6">
+                <div class="facility-card">
+
+                    <div class="facility-image">
+                        <img src="https://nccs.edu.np/images/college/facility/online.jpg"
+                             alt="NCCS online collaborative platform">
+                    </div>
+
+                    <div class="facility-content">
+                        <span class="facility-number">05</span>
+
+                        <h3>NCCS on-line</h3>
+
+                        <p>
+                            NCCS provides collaborative platform for
+                            students to easily manage activities and
+                            work together effectively by communicating
+                            ideas and sharing information.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- 06 CAFETERIA -->
+
+            <div class="col-lg-6">
+                <div class="facility-card">
+
+                    <div class="facility-image">
+                        <img src="https://nccs.edu.np/images/college/facility/cafeteria.jpg"
+                             alt="NCCS college cafeteria">
+                    </div>
+
+                    <div class="facility-content">
+                        <span class="facility-number">06</span>
+
+                        <h3>Cafeteria</h3>
+
+                        <p>
+                            No need to worry! If you need to rush to the
+                            college, NCCS has cafeteria within its complex
+                            where you can subside your hunger and take a
+                            rest for a moment enjoying your food.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

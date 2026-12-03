@@ -1,0 +1,384 @@
+
+{% extends 'website/base.html' %}
+
+{% block title %}Introduction | NCCS College{% endblock %}
+
+{% block content %}
+
+<style>
+    .intro-section {
+        padding: 35px 0;
+    }
+
+    .intro-heading {
+        color: #6041a0;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .intro-image {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        border-radius: 13px;
+        box-shadow: 0 5px 18px rgba(0,0,0,.10);
+    }
+
+    .principal-image {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 13px;
+        box-shadow: 0 5px 18px rgba(0,0,0,.10);
+    }
+
+    .intro-text {
+        color: #555;
+        line-height: 1.7;
+        text-align: justify;
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .intro-card {
+        background: white;
+        padding: 22px;
+        height: 100%;
+        border-radius: 13px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.06);
+        border-top: 3px solid #7952b3;
+    }
+
+    .intro-card h3 {
+        color: #6041a0;
+        font-weight: 700;
+        margin-bottom: 12px;
+        font-size: 20px;
+    }
+
+    .principal-message {
+        background: white;
+        padding: 22px;
+        border-radius: 13px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.05);
+    }
+
+    .principal-message p {
+        line-height: 1.7;
+        color: #555;
+        text-align: justify;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .principal-name {
+        color: #6041a0;
+        font-weight: 700;
+    }
+
+    .institution-card {
+        background: white;
+        padding: 18px;
+        border-radius: 12px;
+        text-align: center;
+        height: 100%;
+        box-shadow: 0 4px 15px rgba(0,0,0,.06);
+        transition: .3s;
+    }
+
+    .institution-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(96,65,160,.13);
+    }
+
+    .institution-card img {
+        width: 100%;
+        height: 75px;
+        object-fit: contain;
+        margin-bottom: 10px;
+    }
+
+    .institution-card a {
+        color: #6041a0;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    @media(max-width: 767px) {
+        .intro-section {
+            padding: 25px 0;
+        }
+
+        .intro-image {
+            height: 220px;
+            margin-bottom: 10px;
+        }
+
+        .principal-image {
+            height: 230px;
+            margin-bottom: 15px;
+        }
+
+        .intro-card,
+        .principal-message {
+            padding: 18px;
+        }
+    }
+</style>
+
+<!-- INTRODUCTION -->
+
+<section class="intro-section">
+    <div class="container">
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-6">
+                <img src="https://nccs.edu.np/images/college/building.jpg"
+                     alt="NCCS College Building"
+                     class="intro-image">
+            </div>
+
+            <div class="col-lg-6">
+                <h2 class="intro-heading">Introduction</h2>
+
+                <p class="intro-text">
+                    National College of Computer Studies (NCCS), established
+                    in 1999, is a professional college of IT and Management
+                    located in Kathmandu. It is dedicated to providing
+                    quality education and preparing students for the
+                    challenges of the modern professional world.
+                </p>
+
+                <p class="intro-text">
+                    Affiliated with Tribhuvan University, NCCS offers
+                    BITM, BHM, BSc.CSIT, BBM and BCA programs. Along with
+                    academics, the college encourages extracurricular
+                    activities, sports, creativity and overall personality
+                    development.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- MESSAGE FROM PRINCIPAL -->
+
+<section class="intro-section" style="background:#f8f5fc;">
+    <div class="container">
+
+        <div class="text-center mb-4">
+            <h2 class="intro-heading">Message from the Principal</h2>
+            <p class="text-muted">A message to our students, parents and guardians</p>
+        </div>
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-3 col-md-4">
+                <img src="https://nccs.edu.np/images/college/principal.jpg"
+                     alt="NCCS Principal"
+                     class="principal-image">
+            </div>
+
+            <div class="col-lg-9 col-md-8">
+                <div class="principal-message">
+
+                    <h5 class="principal-name mb-3">
+                        Dear Students, Parents & Guardians,
+                    </h5>
+
+                    <p>
+                        Welcome to National College of Computer Studies
+                        (NCCS). We are committed to providing quality
+                        education in a peaceful, supportive and
+                        well-equipped learning environment.
+                    </p>
+
+                    <p>
+                        Our dedicated teachers and modern facilities help
+                        students develop academic knowledge, practical
+                        skills, confidence and leadership qualities.
+                        We encourage students to participate in
+                        extracurricular activities and explore their
+                        individual talents.
+                    </p>
+
+                    <p>
+                        We believe that education is a shared responsibility
+                        between the college, students and parents. Together,
+                        we can create opportunities for learning, personal
+                        growth and future success.
+                    </p>
+
+                    <p class="mb-2">Thank you for your interest in NCCS. We wish you all the best.</p>
+
+                    <h5 class="principal-name mb-0">
+                        Ganeshman Singh Basnyat
+                    </h5>
+
+                    <small class="text-muted">Principal, NCCS</small>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- VISION AND MISSION -->
+
+<section class="intro-section">
+    <div class="container">
+
+        <div class="text-center mb-4">
+            <h2 class="intro-heading">Vision & Mission</h2>
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <div class="intro-card">
+                    <h3>Our Vision</h3>
+                    <p class="intro-text mb-0">
+                        To build a literate, progressive and conscious
+                        society working towards a better and brighter
+                        future for everyone.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="intro-card">
+                    <h3>Our Mission</h3>
+                    <p class="intro-text mb-0">
+                        To provide quality education, practical skills
+                        and knowledge that empower students to contribute
+                        positively to society.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- OBJECTIVES -->
+
+<section class="intro-section" style="background:#f8f5fc;">
+    <div class="container">
+
+        <div class="intro-card">
+            <h2 class="intro-heading">Objectives</h2>
+
+            <p class="intro-text mb-0">
+                NCCS aims to develop confident, disciplined and
+                self-reliant students through quality education,
+                practical learning, career guidance, leadership
+                training, social activities and extracurricular
+                opportunities.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- LOCATION -->
+
+<section class="intro-section">
+    <div class="container">
+
+        <div class="intro-card">
+            <h2 class="intro-heading">Location</h2>
+
+            <p class="intro-text mb-0">
+                NCCS is located at Paknajol, Kathmandu, on its own
+                five-ropani premises. Its central location makes
+                the college easily accessible from different parts
+                of the Kathmandu Valley.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- INFRASTRUCTURE -->
+
+<section class="intro-section" style="background:#f8f5fc;">
+    <div class="container">
+
+        <div class="intro-card">
+            <h2 class="intro-heading">Infrastructure & Environment</h2>
+
+            <p class="intro-text mb-0">
+                NCCS provides a well-equipped learning environment
+                with modern classrooms, laboratories, library,
+                administrative facilities, sports areas and
+                student accommodation to support academic and
+                personal development.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- NCCS INSTITUTIONS -->
+
+<section class="intro-section">
+    <div class="container">
+
+        <div class="text-center mb-4">
+            <h2 class="intro-heading">Our Institutions</h2>
+            <p class="text-muted">
+                Explore the different institutions and services of NCCS.
+            </p>
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-md-3 col-6">
+                <div class="institution-card">
+                    <a href="https://nccs.edu.np/school" target="_blank">
+                        <img src="https://nccs.edu.np/images/school.png"
+                             alt="NCCS School">
+                        <h5>NCCS School</h5>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="institution-card">
+                    <a href="https://nccs.edu.np/hss" target="_blank">
+                        <img src="https://nccs.edu.np/images/hss.png"
+                             alt="NCCS HSS">
+                        <h5>NCCS HSS</h5>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="institution-card">
+                    <a href="https://nccs.edu.np/college" target="_blank">
+                        <img src="https://nccs.edu.np/images/college.png"
+                             alt="NCCS College">
+                        <h5>NCCS College</h5>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="institution-card">
+                    <a href="https://nccs.edu.np/software" target="_blank">
+                        <img src="https://nccs.edu.np/images/software.png"
+                             alt="NCCS Software">
+                        <h5>NCCS Software</h5>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

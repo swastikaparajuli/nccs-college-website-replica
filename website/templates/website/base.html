@@ -1,0 +1,1072 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}NCCS College{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oxygen:wght@300;400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        /* ===================================
+           GENERAL WEBSITE STYLING
+        =================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Oxygen', sans-serif;
+            color: #505050;
+            font-size: 0.82em;
+            line-height: 1.6em;
+            margin: 0;
+        }
+
+
+        /* ===================================
+           NAVIGATION HEADER
+        =================================== */
+
+        .college-header {
+            min-height: 110px;
+            background:
+                linear-gradient(120deg, transparent 45%, rgba(255,255,255,0.08) 45% 60%, transparent 60%),
+                linear-gradient(60deg, #49116f, #851b91, #c02b83);
+        }
+
+        .header-container {
+            width: 90%;
+            min-height: 110px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .college-logo img {
+            width: 190px;
+            height: auto;
+            display: block;
+        }
+
+        .college-nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0;
+        }
+
+        .college-nav > a {
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            padding: 17px 12px;
+            transition: 0.3s;
+        }
+
+        .college-nav > a:hover,
+        .nav-dropdown > a:hover {
+            background-color: rgba(255,255,255,0.15);
+            color: white;
+        }
+
+
+        /* Dropdown Menu */
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown > a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 17px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .dropdown-menu-custom {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 210px;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .dropdown-menu-custom a {
+            display: block;
+            padding: 11px 15px;
+            color: #505050;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .dropdown-menu-custom a:hover {
+            background: #f2f2f2;
+            color: #8b238e;
+        }
+
+        .nav-dropdown:hover .dropdown-menu-custom {
+            display: block;
+        }
+
+
+        /* ===================================
+           HOMEPAGE SLIDER
+        =================================== */
+
+        .hero-image {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            filter: brightness(115%) contrast(110%) saturate(110%);
+        }
+
+
+        /* ===================================
+           WELCOME SECTION
+        =================================== */
+
+        .welcome-section {
+            background: #fff;
+        }
+
+        .welcome-section h2,
+        .program-section h2,
+        .testimonial-section h2,
+        .topper-section h2 {
+            color: #851b91;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .section-line {
+            width: 65px;
+            height: 3px;
+            background: #c02b83;
+            margin: 15px auto 25px;
+        }
+
+        .welcome-description {
+            font-size: 14px;
+            line-height: 2;
+            text-align: justify;
+        }
+
+
+        /* ===================================
+           ACADEMIC PROGRAMS - HOMEPAGE
+        =================================== */
+
+        .program-section {
+            background: #f7f7f7;
+        }
+
+        .program-card {
+            height: 100%;
+            background: white;
+            border: 1px solid #eee;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .program-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .program-content {
+            padding: 22px;
+        }
+
+        .program-content h3 {
+            color: #851b91;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .program-content p {
+            font-size: 13px;
+            line-height: 1.8;
+            min-height: 125px;
+        }
+
+        .more-btn {
+            display: inline-block;
+            background: #851b91;
+            color: white;
+            padding: 9px 23px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .more-btn:hover {
+            background: #c02b83;
+            color: white;
+        }
+
+
+        /* ===================================
+           STUDENT TESTIMONIALS
+        =================================== */
+
+        .testimonial-section {
+            background: #fff;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 25px 20px;
+            height: 100%;
+            text-align: center;
+            border-bottom: 3px solid #851b91;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid #851b91;
+        }
+
+        .testimonial-card p {
+            color: #555;
+            font-size: 13px;
+            font-style: italic;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .testimonial-card h5 {
+            color: #851b91;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .testimonial-card small {
+            color: #888;
+        }
+
+
+        /* ===================================
+           SHOW MORE / SHOW LESS
+        =================================== */
+
+        .show-more-section {
+            background: #fff;
+            padding: 40px 0;
+        }
+
+        .show-more-content {
+            display: none;
+        }
+
+        .show-more-content.show {
+            display: block;
+        }
+
+        .show-more-btn {
+            background: #851b91;
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .show-more-btn:hover {
+            background: #c02b83;
+        }
+
+
+        /* ===================================
+           TOPPERS
+        =================================== */
+
+        .topper-section {
+            background: #f7f7f7;
+            padding: 50px 0;
+        }
+
+        .topper-card {
+            background: #fff;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .topper-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .topper-card h4 {
+            color: #851b91;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 18px 10px;
+        }
+
+        /* Show complete topper images without cropping */
+
+        img[src*="topper"] {
+            width: 100%;
+            height: auto !important;
+            max-height: none !important;
+            object-fit: contain !important;
+            display: block;
+            margin: 0 auto;
+        }
+
+
+        /* ===================================
+           COLLEGE GROUP LINKS
+        =================================== */
+
+        .college-group-section {
+            background: #fff;
+            padding: 40px 0;
+        }
+
+        .group-card {
+            text-align: center;
+            padding: 15px;
+            display: block;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .group-card img {
+            width: 100%;
+            max-width: 150px;
+            height: 100px;
+            object-fit: contain;
+            transition: 0.3s;
+        }
+
+        .group-card:hover img {
+            transform: translateY(-5px);
+        }
+
+        .group-card h5 {
+            margin-top: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #851b91;
+        }
+
+
+        /* ===================================
+           FOOTER
+        =================================== */
+
+        .college-footer {
+            background:
+                linear-gradient(120deg, transparent 45%, rgba(255,255,255,0.06) 45% 60%, transparent 60%),
+                linear-gradient(60deg, #49116f, #851b91, #c02b83);
+            color: #fff;
+            padding: 25px 0 12px;
+        }
+
+        .college-footer h4 {
+            color: #fff;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .college-footer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .college-footer ul li {
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .college-footer a {
+            color: #eee;
+            text-decoration: none;
+        }
+
+        .college-footer a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .footer-certification {
+            width: 75px;
+            height: 65px;
+            object-fit: contain;
+            margin: 8px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.3);
+            margin-top: 15px;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        footer p,
+        footer a,
+        footer li {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        footer ul {
+            padding-left: 0;
+            margin-bottom: 12px;
+        }
+
+        footer .container {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        footer .copyright {
+            padding: 10px 0 0;
+            margin-top: 15px;
+            font-size: 12px;
+        }
+
+
+        /* ===================================
+           CONTACT PAGE
+        =================================== */
+
+        .contact-info {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .contact-info h5 {
+            color: #851b91;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .contact-form .form-control {
+            padding: 12px;
+            border-radius: 2px;
+        }
+
+        .contact-btn {
+            background: #851b91;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .contact-btn:hover {
+            background: #c02b83;
+        }
+
+
+        /* ===================================
+           GALLERY PAGE
+        =================================== */
+
+        .gallery-item {
+            overflow: hidden;
+            height: 250px;
+            background: #f5f5f5;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+
+        /* ===================================
+           FACILITIES PAGE
+        =================================== */
+
+        .facility-card {
+            height: 100%;
+            background: white;
+            border: 1px solid #eee;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .facility-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .facility-content {
+            padding: 22px;
+        }
+
+        .facility-content h3 {
+            color: #851b91;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+
+        /* ===================================
+           ACADEMICS PAGE
+        =================================== */
+
+        .page-banner {
+            background: #711b85;
+            color: white;
+            padding: 55px 0;
+        }
+
+        .page-banner h1 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .page-banner p {
+            margin-bottom: 0;
+        }
+
+        .course-card {
+            height: 100%;
+            background: white;
+            border: 1px solid #eee;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+
+        .course-card img {
+            width: 180px;
+            height: 180px;
+            max-width: 100%;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            background-color: #fff;
+            margin: 15px auto;
+            border-radius: 10px;
+        }
+
+        .course-content {
+            padding: 22px;
+        }
+
+        .course-content h3 {
+            color: #851b91;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .course-content a {
+            color: #851b91;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .course-content a:hover {
+            color: #c02b83;
+        }
+
+
+        /* ===================================
+           ABOUT PAGE
+        =================================== */
+
+        .about-banner {
+            background: #711b85;
+            color: white;
+            padding: 55px 0;
+        }
+
+        .about-banner h1 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .about-banner p {
+            margin-bottom: 0;
+        }
+
+        .vision-section {
+            background: #f5f5f5;
+        }
+
+        .vision-card {
+            background: white;
+            padding: 30px;
+            height: 100%;
+            border-bottom: 3px solid #851b91;
+        }
+
+        .vision-card h3 {
+            color: #851b91;
+            margin-bottom: 15px;
+        }
+
+
+        /* ===================================
+           COURSE DETAIL PAGES
+        =================================== */
+
+        .course-page {
+            padding-top: 50px;
+            padding-bottom: 60px;
+        }
+
+        .course-details h2 {
+            font-size: 27px;
+            font-weight: 750;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+
+        .course-details h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .course-details h4 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .course-details p,
+        .course-details li {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #505050;
+        }
+
+        .course-details ul {
+            padding-left: 22px;
+        }
+
+        .course-details li {
+            margin-bottom: 9px;
+        }
+
+        .bitm-image {
+            width: 100%;
+            max-width: 750px;
+            height: 350px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .bitm-image-wrapper {
+            width: 100%;
+        }
+
+        .bitm-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+
+        /* Course Tables */
+
+        .course-details .table-responsive {
+            max-width: 850px;
+            margin: 15px auto 28px;
+            border-radius: 10px;
+            overflow-x: auto;
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+
+        .course-details table {
+            width: 100%;
+            margin-bottom: 0;
+            font-size: 13px;
+            border-collapse: collapse;
+        }
+
+        .course-details table th,
+        .course-details table td {
+            padding: 8px 11px;
+            vertical-align: middle;
+            line-height: 1.5;
+        }
+
+        .course-details table th:first-child,
+        .course-details table td:first-child {
+            white-space: nowrap;
+        }
+
+        .course-details table tbody tr {
+            transition: 0.2s ease;
+        }
+
+        .course-details table tbody tr:hover {
+            filter: brightness(0.96);
+        }
+
+        .course-details table tbody tr:last-child th {
+            font-weight: 700;
+        }
+
+
+        /* ===================================
+           BITM - RED THEME
+        =================================== */
+
+        .bitm-theme .course-details h2,
+        .bitm-theme .course-details h3,
+        .bitm-theme .course-details h4 {
+            color: #C62828;
+        }
+
+        .bitm-theme .course-details h2 {
+            border-left: 5px solid #C62828;
+            padding-left: 15px;
+        }
+
+        .bitm-theme .course-details hr {
+            border-color: #C62828;
+            opacity: 0.35;
+        }
+
+        .bitm-theme .course-details table {
+            border-color: #F1C4C4;
+            box-shadow: 0 5px 22px rgba(198,40,40,0.09);
+        }
+
+        .bitm-theme .course-details table thead th,
+        .bitm-theme .course-details table tbody tr:last-child th {
+            background: #C62828;
+            color: white;
+        }
+
+        .bitm-theme .course-details table tbody tr:nth-child(even) {
+            background: #FFF3F3;
+        }
+
+
+        /* ===================================
+           BHM - ORANGE THEME
+        =================================== */
+
+        .bhm-theme .course-details h2,
+        .bhm-theme .course-details h3,
+        .bhm-theme .course-details h4 {
+            color: #E67E22;
+        }
+
+        .bhm-theme .course-details h2 {
+            border-left: 5px solid #E67E22;
+            padding-left: 15px;
+        }
+
+        .bhm-theme .course-details hr {
+            border-color: #E67E22;
+            opacity: 0.35;
+        }
+
+        .bhm-theme .course-details table {
+            border-color: #F5D4B2;
+            box-shadow: 0 5px 22px rgba(230,126,34,0.10);
+        }
+
+        .bhm-theme .course-details table thead th,
+        .bhm-theme .course-details table tbody tr:last-child th {
+            background: #E67E22;
+            color: white;
+        }
+
+        .bhm-theme .course-details table tbody tr:nth-child(even) {
+            background: #FFF7EF;
+        }
+
+
+        /* ===================================
+           BSc.CSIT - GREEN THEME
+        =================================== */
+
+        .bsccsit-theme .course-details h2,
+        .bsccsit-theme .course-details h3,
+        .bsccsit-theme .course-details h4 {
+            color: #269653;
+        }
+
+        .bsccsit-theme .course-details h2 {
+            border-left: 5px solid #269653;
+            padding-left: 15px;
+        }
+
+        .bsccsit-theme .course-details hr {
+            border-color: #269653;
+            opacity: 0.35;
+        }
+
+        .bsccsit-theme .course-details table {
+            border-color: #BDE4C8;
+            box-shadow: 0 5px 22px rgba(38,150,83,0.10);
+        }
+
+        .bsccsit-theme .course-details table thead th,
+        .bsccsit-theme .course-details table tbody tr:last-child th {
+            background: #269653;
+            color: white;
+        }
+
+        .bsccsit-theme .course-details table tbody tr:nth-child(even) {
+            background: #F0FAF3;
+        }
+
+
+        /* ===================================
+           BBM - SKY BLUE THEME
+        =================================== */
+
+        .bbm-theme .course-details h2,
+        .bbm-theme .course-details h3,
+        .bbm-theme .course-details h4 {
+            color: #2998D1;
+        }
+
+        .bbm-theme .course-details h2 {
+            border-left: 5px solid #2998D1;
+            padding-left: 15px;
+        }
+
+        .bbm-theme .course-details hr {
+            border-color: #2998D1;
+            opacity: 0.35;
+        }
+
+        .bbm-theme .course-details table {
+            border-color: #B9DDF1;
+            box-shadow: 0 5px 22px rgba(41,152,209,0.10);
+        }
+
+        .bbm-theme .course-details table thead th,
+        .bbm-theme .course-details table tbody tr:last-child th {
+            background: #2998D1;
+            color: white;
+        }
+
+        .bbm-theme .course-details table tbody tr:nth-child(even) {
+            background: #F0F8FD;
+        }
+
+
+        /* ===================================
+           BCA - PINK THEME
+        =================================== */
+
+        .bca-theme .course-details h2,
+        .bca-theme .course-details h3,
+        .bca-theme .course-details h4 {
+            color: #D65A91;
+        }
+
+        .bca-theme .course-details h2 {
+            border-left: 5px solid #D65A91;
+            padding-left: 15px;
+        }
+
+        .bca-theme .course-details hr {
+            border-color: #D65A91;
+            opacity: 0.35;
+        }
+
+        .bca-theme .course-details table {
+            border-color: #F0C3D8;
+            box-shadow: 0 5px 22px rgba(214,90,145,0.10);
+        }
+
+        .bca-theme .course-details table thead th,
+        .bca-theme .course-details table tbody tr:last-child th {
+            background: #D65A91;
+            color: white;
+        }
+
+        .bca-theme .course-details table tbody tr:nth-child(even) {
+            background: #FFF2F8;
+        }
+
+
+        /* ===================================
+           RESPONSIVE DESIGN
+        =================================== */
+
+        @media (max-width: 992px) {
+
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+
+            .college-nav {
+                justify-content: center;
+            }
+
+            .college-nav > a,
+            .nav-dropdown > a {
+                padding: 12px 8px;
+                font-size: 11px;
+            }
+
+        }
+
+
+        @media (max-width: 767px) {
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .course-details h2 {
+                font-size: 22px;
+            }
+
+            .course-details h3 {
+                font-size: 20px;
+            }
+
+            .course-details table {
+                font-size: 12px;
+            }
+
+            .course-details table th,
+            .course-details table td {
+                padding: 7px 9px;
+            }
+
+            .course-details .table-responsive {
+                max-width: 100%;
+            }
+
+            .bitm-image {
+                height: auto;
+            }
+
+        }
+
+
+        @media (max-width: 576px) {
+
+            .college-logo img {
+                width: 160px;
+            }
+
+            .college-nav {
+                gap: 2px;
+            }
+
+            .college-nav > a,
+            .nav-dropdown > a {
+                font-size: 10px;
+                padding: 9px 6px;
+            }
+
+            .welcome-section h2,
+            .program-section h2,
+            .testimonial-section h2,
+            .topper-section h2 {
+                font-size: 24px;
+            }
+
+            .topper-card img {
+                height: 220px;
+            }
+
+        }
+
+    </style>
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+
+<body>
+
+    <!-- Navigation Header -->
+    {% include 'website/includes/navbar.html' %}
+
+
+    <!-- Main Website Content -->
+    {% block content %}
+    {% endblock %}
+
+
+    <!-- Website Footer -->
+    {% include 'website/includes/footer.html' %}
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

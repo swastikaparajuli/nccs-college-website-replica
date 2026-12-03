@@ -1,0 +1,36 @@
+{% load static %}
+
+<header class="college-header">
+    <div class="container header-container">
+
+        <a href="{% url 'home' %}" class="college-logo">
+            <img src="{% static 'website/images/nccs-logo.png' %}" alt="NCCS College">
+        </a>
+
+        <nav class="college-nav">
+
+            <a href="{% url 'home' %}">HOME</a>
+
+            <div class="nav-dropdown">
+                <a href="{% url 'about' %}">ABOUT <span>⌄</span></a>
+                <div class="dropdown-menu-custom">
+                    <a href="{% url 'about' %}">About NCCS</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <a href="{% url 'academics' %}">ACADEMICS <span>⌄</span></a>
+                <div class="dropdown-menu-custom">
+                    <a href="{% url 'academics' %}">All Programs</a>
+                </div>
+            </div>
+
+            <a href="{% url 'facilities' %}">FACILITIES</a>
+
+            <a href="{% url 'gallery' %}">GALLERY</a>
+
+            <a href="{% url 'contact' %}">CONTACT</a>
+
+        </nav>
+    </div>
+</header>

@@ -1,0 +1,802 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCCS Admin Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 25px;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f6fb;
+            font-family: Arial, sans-serif;
+            color: #303044;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(180deg, #35205f, #6041a0);
+            padding: 25px 16px;
+            color: white;
+            overflow-y: auto;
+            transition: width .3s ease, transform .3s ease;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px 0 30px;
+            border-bottom: 1px solid rgba(255,255,255,.2);
+            margin-bottom: 25px;
+            white-space: nowrap;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #c7b8e9;
+            letter-spacing: 1.5px;
+            margin: 22px 12px 12px;
+            white-space: nowrap;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            color: #eee8ff;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin: 5px 0;
+            border-radius: 9px;
+            transition: .2s;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: rgba(255,255,255,.18);
+            color: white;
+        }
+
+        .sidebar a .menu-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 25px;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        .link-text {
+            overflow: hidden;
+        }
+
+        /* COLLAPSED SIDEBAR */
+
+        .sidebar.collapsed {
+            width: 80px;
+        }
+
+        .sidebar.collapsed .brand {
+            font-size: 15px;
+        }
+
+        .sidebar.collapsed .brand span,
+        .sidebar.collapsed .menu-title,
+        .sidebar.collapsed .link-text {
+            display: none;
+        }
+
+        .sidebar.collapsed a {
+            justify-content: center;
+            padding: 14px 5px;
+        }
+
+        .sidebar.collapsed a .menu-icon {
+            margin-right: 0;
+            font-size: 21px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 255px;
+            padding: 30px 35px;
+            transition: margin-left .3s ease;
+        }
+
+        .main-content.expanded {
+            margin-left: 80px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .topbar h2 {
+            font-size: 25px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .menu-toggle {
+            border: none;
+            background: white;
+            color: #6041a0;
+            font-size: 23px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            margin-right: 15px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,.06);
+        }
+
+        .menu-toggle:hover {
+            background: #eee7ff;
+        }
+
+        .admin-label {
+            background: white;
+            padding: 10px 17px;
+            border-radius: 30px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.05);
+            font-size: 13px;
+        }
+
+        /* WELCOME SECTION */
+
+        .welcome {
+            background: linear-gradient(110deg, #6041a0, #9273ce);
+            color: white;
+            border-radius: 17px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 22px rgba(80,50,130,.15);
+        }
+
+        .welcome h3 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .welcome p {
+            margin: 8px 0 0;
+            color: #eee7ff;
+        }
+
+        /* SUMMARY CARDS */
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.045);
+            height: 100%;
+            border: 1px solid #eeeaf5;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(0,0,0,.08);
+        }
+
+        .stat-card p {
+            color: #858398;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h3 {
+            font-size: 29px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .purple { background: #eee7ff; color: #7046b5; }
+        .pink { background: #ffe9f1; color: #d64c83; }
+        .blue { background: #e6f1ff; color: #3982d3; }
+        .orange { background: #fff0df; color: #dc8b36; }
+
+        /* SECTION TABLES */
+
+        .section-card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            margin-top: 28px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.045);
+            border: 1px solid #eeeaf5;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        .section-heading h4 {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .add-btn {
+            background: #6846a9;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            padding: 9px 14px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .add-btn:hover {
+            background: #4b2d83;
+            color: white;
+        }
+
+        .table {
+            vertical-align: middle;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #f7f5fb;
+            color: #69627a;
+            font-weight: 600;
+            border: none;
+            padding: 13px;
+        }
+
+        .table tbody td {
+            padding: 13px;
+        }
+
+        .status {
+            background: #e5f8ed;
+            color: #25834d;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .inactive {
+            background: #fff0e9;
+            color: #c36c3b;
+        }
+
+        .edit-link {
+            color: #6846a9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .edit-link:hover {
+            color: #39205f;
+            text-decoration: underline;
+        }
+
+        .empty {
+            text-align: center;
+            color: #999;
+            padding: 25px !important;
+        }
+
+        .dashboard-footer {
+            text-align: center;
+            color: #999;
+            margin-top: 45px;
+            font-size: 12px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main-content {
+                margin-left: 210px;
+                padding: 25px 18px;
+            }
+
+            .sidebar.collapsed {
+                width: 75px;
+            }
+
+            .main-content.expanded {
+                margin-left: 75px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                width: 255px;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-visible {
+                transform: translateX(0);
+            }
+
+            .sidebar.collapsed {
+                width: 255px;
+            }
+
+            .sidebar.collapsed .brand span,
+            .sidebar.collapsed .menu-title,
+            .sidebar.collapsed .link-text {
+                display: inline;
+            }
+
+            .sidebar.collapsed .brand span {
+                display: inline;
+            }
+
+            .sidebar.collapsed a {
+                justify-content: flex-start;
+                padding: 13px 15px;
+            }
+
+            .sidebar.collapsed a .menu-icon {
+                margin-right: 12px;
+            }
+
+            .main-content,
+            .main-content.expanded {
+                margin-left: 0;
+                padding: 20px 14px;
+            }
+
+            .topbar h2 {
+                font-size: 19px;
+            }
+
+            .admin-label {
+                font-size: 11px;
+                padding: 9px 12px;
+            }
+
+            .welcome {
+                padding: 22px;
+            }
+
+            .welcome h3 {
+                font-size: 20px;
+            }
+
+            .section-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        NCCS <span style="font-weight:300;">ADMIN</span>
+    </div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <a href="#dashboard" class="active">
+        <span class="menu-icon">▦</span>
+        <span class="link-text">Dashboard</span>
+    </a>
+
+    <div class="menu-title">WEBSITE MANAGEMENT</div>
+
+    <a href="#carousel">
+        <span class="menu-icon">🖼</span>
+        <span class="link-text">Carousel Images</span>
+    </a>
+
+    <a href="#gallery">
+        <span class="menu-icon">▧</span>
+        <span class="link-text">Gallery Images</span>
+    </a>
+
+    <a href="#programs">
+        <span class="menu-icon">🎓</span>
+        <span class="link-text">Academic Programs</span>
+    </a>
+
+    <a href="#messages">
+        <span class="menu-icon">✉</span>
+        <span class="link-text">Contact Messages</span>
+    </a>
+
+    <div class="menu-title">OTHER</div>
+
+    <a href="/admin/">
+        <span class="menu-icon">⚙</span>
+        <span class="link-text">Django Admin</span>
+    </a>
+
+    <a href="/">
+        <span class="menu-icon">⌂</span>
+        <span class="link-text">Visit Website</span>
+    </a>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content" id="mainContent">
+
+    <div class="topbar">
+
+        <div class="topbar-left">
+            <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+            <h2>Dashboard Overview</h2>
+        </div>
+
+        <div class="admin-label">
+            Administrator
+        </div>
+
+    </div>
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome" id="dashboard">
+        <h3>Welcome to NCCS Admin Panel 👋</h3>
+        <p>Manage your college website, images, academic programs and visitor messages.</p>
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon purple">🖼</div>
+                <p>Carousel Images</p>
+                <h3>{{ carousel_count }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon pink">▧</div>
+                <p>Gallery Images</p>
+                <h3>{{ gallery_count }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon blue">🎓</div>
+                <p>Academic Programs</p>
+                <h3>{{ program_count }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon orange">✉</div>
+                <p>Contact Messages</p>
+                <h3>{{ message_count }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- CAROUSEL IMAGES -->
+
+    <section class="section-card" id="carousel">
+
+        <div class="section-heading">
+            <h4>Carousel Images</h4>
+
+            <a class="add-btn" href="{% url 'admin:website_carouselimage_add' %}">
+                + Add Image
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Image</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in carousel_images %}
+                    <tr>
+                        <td>{{ item.title|default:"Untitled" }}</td>
+                        <td>{{ item.image.name }}</td>
+
+                        <td>
+                            {% if item.is_active %}
+                                <span class="status">Active</span>
+                            {% else %}
+                                <span class="status inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a class="edit-link" href="{% url 'admin:website_carouselimage_change' item.id %}">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty">No carousel images found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+
+    <!-- GALLERY IMAGES -->
+
+    <section class="section-card" id="gallery">
+
+        <div class="section-heading">
+            <h4>Gallery Images</h4>
+
+            <a class="add-btn" href="{% url 'admin:website_galleryimage_add' %}">
+                + Add Image
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Image</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in gallery_images %}
+                    <tr>
+                        <td>{{ item.title }}</td>
+                        <td>{{ item.image.name }}</td>
+
+                        <td>
+                            {% if item.is_active %}
+                                <span class="status">Active</span>
+                            {% else %}
+                                <span class="status inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a class="edit-link" href="{% url 'admin:website_galleryimage_change' item.id %}">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty">No gallery images found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+
+    <!-- ACADEMIC PROGRAMS -->
+
+    <section class="section-card" id="programs">
+
+        <div class="section-heading">
+            <h4>Academic Programs</h4>
+
+            <a class="add-btn" href="{% url 'admin:website_academicprogram_add' %}">
+                + Add Program
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Program</th>
+                        <th>Short Name</th>
+                        <th>Duration</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in programs %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.short_name }}</td>
+                        <td>{{ item.duration|default:"Not specified" }}</td>
+
+                        <td>
+                            <a class="edit-link" href="{% url 'admin:website_academicprogram_change' item.id %}">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty">No academic programs found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT MESSAGES -->
+
+    <section class="section-card" id="messages">
+
+        <div class="section-heading">
+            <h4>Contact Messages</h4>
+
+            <a class="add-btn" href="{% url 'admin:website_contactmessage_changelist' %}">
+                View All Messages
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in messages_list %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.email }}</td>
+                        <td>{{ item.subject }}</td>
+                        <td>{{ item.created_at|date:"d M Y" }}</td>
+
+                        <td>
+                            <a class="edit-link" href="{% url 'admin:website_contactmessage_change' item.id %}">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty">No messages received yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+
+    <div class="dashboard-footer">
+        NCCS College Admin Dashboard
+    </div>
+
+</main>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('mainContent');
+    const menuToggle = document.getElementById('menuToggle');
+
+    menuToggle.addEventListener('click', function () {
+
+        if (window.innerWidth <= 650) {
+            sidebar.classList.toggle('mobile-visible');
+        } else {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        }
+
+    });
+
+    const menuLinks = document.querySelectorAll('.sidebar a[href^="#"]');
+
+    menuLinks.forEach(link => {
+        link.addEventListener('click', function () {
+
+            menuLinks.forEach(item => item.classList.remove('active'));
+
+            this.classList.add('active');
+
+            if (window.innerWidth <= 650) {
+                sidebar.classList.remove('mobile-visible');
+            }
+
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,558 @@
+
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Home | NCCS College{% endblock %}
+
+{% block content %}
+
+<!-- ====================================== -->
+<!-- 1. DYNAMIC IMAGE SLIDER -->
+<!-- ====================================== -->
+
+<div id="collegeSlider"
+     class="carousel slide"
+     data-bs-ride="carousel"
+     data-bs-interval="1000">
+
+    <div class="carousel-indicators">
+
+        {% for item in carousel_images %}
+        <button type="button"
+                data-bs-target="#collegeSlider"
+                data-bs-slide-to="{{ forloop.counter0 }}"
+                class="{% if forloop.first %}active{% endif %}"
+                {% if forloop.first %}aria-current="true"{% endif %}
+                aria-label="Slide {{ forloop.counter }}">
+        </button>
+        {% endfor %}
+
+    </div>
+
+    <div class="carousel-inner">
+
+        {% for item in carousel_images %}
+
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+
+            <img src="{{ item.image.url }}"
+                 class="d-block w-100 hero-image"
+                 alt="{{ item.title|default:'NCCS College' }}">
+
+        </div>
+
+        {% empty %}
+
+        <div class="carousel-item active">
+            <div class="text-center p-5">
+                <h3>No carousel images available.</h3>
+                <p>Please upload images through Django Admin.</p>
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#collegeSlider"
+            data-bs-slide="prev">
+
+        <span class="carousel-control-prev-icon"></span>
+
+    </button>
+
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#collegeSlider"
+            data-bs-slide="next">
+
+        <span class="carousel-control-next-icon"></span>
+
+    </button>
+
+</div>
+
+
+<!-- ====================================== -->
+<!-- 2. WELCOME TO NCCS -->
+<!-- ====================================== -->
+
+<section class="welcome-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-4">
+            <h2>Welcome to NCCS</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <p class="welcome-description">
+
+            National College of Computer Studies (NCCS), college of IT and
+            Management, is a highly professional and experienced college
+            based in Kathmandu which was established in 1999. It comprises
+            of multitalented professionals considered among the best in the
+            industry. It educates all students, not only to face the
+            challenges of the fast-moving industry but also to perform
+            exceedingly well. NCCS is fully dedicated in providing
+            university curriculum to students. It is affiliated with
+            Nepal's oldest and prestigious Tribhuvan University. In this
+            regard it is conducting four years Bachelor in Information
+            Technology Management program, four years Bachelor of Hotel
+            Management Program, four years Bachelor of Science in Computer
+            Science and Information Technology, four years of Bachelor of
+            Business Management and four years of Bachelor of Computer
+            Application.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ====================================== -->
+<!-- 3. ACADEMIC PROGRAMS -->
+<!-- ====================================== -->
+
+
+<!-- ====================================== -->
+<!-- 3. ACADEMIC PROGRAMS -->
+<!-- ====================================== -->
+
+<section class="program-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2>Our Academic Programs</h2>
+            <div class="section-line"></div>
+            <p>Explore the academic programs offered at NCCS College.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- BITM -->
+            <div class="col-md-6 col-lg-4">
+                <div class="program-card">
+
+                    <img src="https://nccs.edu.np/images/bim_prospectus.jpg"
+                         alt="BITM Program">
+
+                    <div class="program-content">
+                        <h3>BITM</h3>
+                        <p>
+                            The Bachelor in Information Technology Management
+                            program develops socially responsible,
+                            result-oriented IT professionals with the
+                            knowledge and skills needed in the modern
+                            information technology industry.
+                        </p>
+                        <a href="{% url 'bitm' %}" class="more-btn">MORE</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BHM -->
+            <div class="col-md-6 col-lg-4">
+                <div class="program-card">
+
+                    <img src="https://nccs.edu.np/images/bhm_prospectus.jpg"
+                         alt="BHM Program">
+
+                    <div class="program-content">
+                        <h3>BHM</h3>
+                        <p>
+                            Bachelor of Hotel Management prepares students
+                            for careers in hotels, restaurants and the
+                            hospitality industry through academic learning
+                            and practical experience.
+                        </p>
+                        <a href="{% url 'bhm' %}" class="more-btn">MORE</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BSc CSIT -->
+            <div class="col-md-6 col-lg-4">
+                <div class="program-card">
+
+                    <img src="https://nccs.edu.np/images/bsccsit_prospectus.jpg"
+                         alt="BSc CSIT Program">
+
+                    <div class="program-content">
+                        <h3>BSc.CSIT</h3>
+                        <p>
+                            Bachelor of Science in Computer Science and
+                            Information Technology combines computer
+                            science, programming, information technology
+                            and practical project work.
+                        </p>
+                        <a href="{% url 'bsccsit' %}" class="more-btn">MORE</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BBM -->
+            <div class="col-md-6 col-lg-4">
+                <div class="program-card">
+
+                    <img src="https://nccs.edu.np/images/bbm_prospectus.jpg"
+                         alt="BBM Program">
+
+                    <div class="program-content">
+                        <h3>BBM</h3>
+                        <p>
+                            Bachelor of Business Management develops
+                            business knowledge, leadership skills and
+                            management capabilities for students interested
+                            in the business world.
+                        </p>
+                        <a href="{% url 'bbm' %}" class="more-btn">MORE</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BCA -->
+            <div class="col-md-6 col-lg-4">
+                <div class="program-card">
+
+                    <img src="https://nccs.edu.np/images/bca_prospectus.jpg"
+                         alt="BCA Program">
+
+                    <div class="program-content">
+                        <h3>BCA</h3>
+                        <p>
+                            Bachelor of Computer Application provides
+                            students with a foundation in computer
+                            applications, programming, software development
+                            and information technology.
+                        </p>
+                        <a href="{% url 'bca' %}" class="more-btn">MORE</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ====================================== -->
+<!-- 4. STUDENT TESTIMONIALS -->
+<!-- ====================================== -->
+
+<section class="testimonial-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2>What Our Students Say</h2>
+            <div class="section-line"></div>
+            <p>Words of appreciation from our NCCS graduates.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- SADIKSHA NEPAL -->
+            <div class="col-md-6 col-lg-3">
+                <div class="testimonial-card">
+
+                    <img src="https://nccs.edu.np/images/college/students_views/sadiksha.jpg"
+                         alt="Sadiksha Nepal"
+                         class="testimonial-image">
+
+                    <p>
+                        "I'm feeling like I've achieved a mammoth success,
+                        I can ever achieve in my life. The credit to my
+                        achievement all goes to our respected teachers
+                        and the management of the college, who believed
+                        in me more than I believe myself. And co-operated
+                        me throughout the semester whenever I encountered
+                        any difficulties."
+                    </p>
+
+                    <h5>Sadiksha Nepal</h5>
+                    <small>NCCS Graduate</small>
+
+                </div>
+            </div>
+
+            <!-- SABIN BAJRACHARYA -->
+            <div class="col-md-6 col-lg-3">
+                <div class="testimonial-card">
+
+                    <img src="https://nccs.edu.np/images/college/students_views/sabin.jpg"
+                         alt="Sabin Bajracharya"
+                         class="testimonial-image">
+
+                    <p>
+                        "Being NCCSian is one of my best part of my life.
+                        Thanking NCCS for what you have done to me.
+                        All my gratitude goes to the NCCS management
+                        and teacher without whom I would not be what
+                        I am today. So do join NCCS and feel the
+                        difference yourself."
+                    </p>
+
+                    <h5>Sabin Bajracharya</h5>
+                    <small>NCCS Graduate</small>
+
+                </div>
+            </div>
+
+            <!-- NITESH THAPA -->
+            <div class="col-md-6 col-lg-3">
+                <div class="testimonial-card">
+
+                    <img src="https://nccs.edu.np/images/college/students_views/nitesh.jpg"
+                         alt="Nitesh Thapa"
+                         class="testimonial-image">
+
+                    <p>
+                        "I would like to thank the NCCS team for providing
+                        the friendly and disciplined environment to study
+                        and doing practical. Behind my success and position
+                        each and every NCCS team played a great role.
+                        I am proud to be the part of NCCS family."
+                    </p>
+
+                    <h5>Nitesh Thapa</h5>
+                    <small>NCCS Graduate</small>
+
+                </div>
+            </div>
+
+            <!-- ANKIT AGARWAL -->
+            <div class="col-md-6 col-lg-3">
+                <div class="testimonial-card">
+
+                    <img src="https://nccs.edu.np/images/college/students_views/ankit.jpg"
+                         alt="Ankit Agarwal"
+                         class="testimonial-image">
+
+                    <p>
+                        "First let me clear the doubt, 'NCCS' is an
+                        abbreviation of 'The best pathway to higher
+                        education', which is focused on relevant and
+                        qualitative education. I have found that the
+                        faculty members of NCCS are outstanding and
+                        the teaching methods they apply have transformed
+                        me from an ordinary boy to challenging boy."
+                    </p>
+
+                    <h5>Ankit Agarwal</h5>
+                    <small>NCCS Graduate</small>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ====================================== -->
+<!-- 5. SHOW MORE / SHOW LESS -->
+<!-- ====================================== -->
+
+<section class="show-more-section">
+
+    <div class="container text-center">
+
+        <div id="extraContent" class="show-more-content">
+
+            <h3>More About NCCS</h3>
+
+            <p>
+                NCCS is committed to providing quality education,
+                developing professional skills and preparing students
+                for future opportunities.
+            </p>
+
+        </div>
+
+        <button type="button"
+                class="show-more-btn"
+                id="showMoreBtn"
+                onclick="toggleMore()">
+
+            SHOW MORE
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ====================================== -->
+<!-- 6. OUR TOPPERS -->
+<!-- ====================================== -->
+
+<section class="topper-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2>Our Toppers</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- BITM TOPPER -->
+            <div class="col-md-4">
+                <div class="topper-card">
+
+                    <img src="https://nccs.edu.np/images/college/topperbim.jpg"
+                         alt="BITM Topper">
+
+                    <h4>BITM Topper</h4>
+
+                </div>
+            </div>
+
+            <!-- BHM TOPPER -->
+            <div class="col-md-4">
+                <div class="topper-card">
+
+                    <img src="https://nccs.edu.np/images/college/topperbhm.jpg"
+                         alt="BHM Topper">
+
+                    <h4>BHM Topper</h4>
+
+                </div>
+            </div>
+
+            <!-- BSc CSIT TOPPER -->
+            <div class="col-md-4">
+                <div class="topper-card">
+
+                    <img src="https://nccs.edu.np/images/college/toppercsit.jpg"
+                         alt="BSc.CSIT Topper">
+
+                    <h4>BSc.CSIT Topper</h4>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ====================================== -->
+<!-- 7. NCCS GROUP LINKS -->
+<!-- ====================================== -->
+
+<section class="college-group-section py-5">
+
+    <div class="container">
+
+        <div class="row justify-content-center g-3">
+
+            <!-- SCHOOL -->
+            <div class="col-6 col-md">
+                <a href="https://nccs.edu.np/school" class="group-card">
+
+                    <img src="https://nccs.edu.np/images/school.png"
+                         alt="NCCS School">
+
+                    <h5>School</h5>
+
+                </a>
+            </div>
+
+            <!-- HSS -->
+            <div class="col-6 col-md">
+                <a href="https://nccs.edu.np/hss" class="group-card">
+
+                    <img src="https://nccs.edu.np/images/hss.png"
+                         alt="NCCS HSS">
+
+                    <h5>HSS</h5>
+
+                </a>
+            </div>
+
+            <!-- COLLEGE -->
+            <div class="col-6 col-md">
+                <a href="https://nccs.edu.np/college" class="group-card">
+
+                    <img src="https://nccs.edu.np/images/college.png"
+                         alt="NCCS College">
+
+                    <h5>College</h5>
+
+                </a>
+            </div>
+
+            <!-- SOFTWARE -->
+            <div class="col-6 col-md">
+                <a href="http://www.nccs.edu.np/software" class="group-card">
+
+                    <img src="https://nccs.edu.np/images/software.png"
+                         alt="NCCS Software">
+
+                    <h5>Software</h5>
+
+                </a>
+            </div>
+
+            <!-- SAHAKARI -->
+            <div class="col-6 col-md">
+                <a href="http://www.nccs.edu.np/sahakari" class="group-card">
+
+                    <img src="https://nccs.edu.np/images/saving.png"
+                         alt="NCCS Sahakari">
+
+                    <h5>Sahakari</h5>
+
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ====================================== -->
+<!-- 8. SHOW MORE JAVASCRIPT -->
+<!-- ====================================== -->
+
+<script>
+
+function toggleMore() {
+
+    const content = document.getElementById("extraContent");
+    const button = document.getElementById("showMoreBtn");
+
+    content.classList.toggle("show");
+
+    if (content.classList.contains("show")) {
+        button.innerText = "SHOW LESS";
+    } else {
+        button.innerText = "SHOW MORE";
+    }
+
+}
+
+</script>
+
+{% endblock %}

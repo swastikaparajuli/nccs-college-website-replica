@@ -1,0 +1,50 @@
+
+{% extends 'website/base.html' %}
+
+{% block title %}Gallery | NCCS College{% endblock %}
+
+{% block content %}
+
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h2>Life at NCCS</h2>
+        <p>Explore campus life, student activities and college events.</p>
+    </div>
+
+    <div class="row g-3">
+
+        {% for item in gallery_images %}
+
+            <div class="col-md-4 col-sm-6">
+                <div class="gallery-item">
+
+                    <img src="{{ item.image.url }}"
+                         alt="{{ item.title }}">
+
+                </div>
+
+                <div class="mt-2">
+                    <h5>{{ item.title }}</h5>
+
+                    {% if item.description %}
+                        <p>{{ item.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+        {% empty %}
+
+            <div class="col-12 text-center">
+                <h4>No gallery images available.</h4>
+                <p>Please upload images through Django Admin.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

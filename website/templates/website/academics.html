@@ -1,0 +1,65 @@
+
+{% extends 'website/base.html' %}
+
+{% block title %}Academics | NCCS College{% endblock %}
+
+{% block content %}
+
+
+
+<!-- Introduction -->
+<section class="container py-5 text-center">
+    <h2>Our Academic Programs</h2>
+    <p>
+        Explore our academic programs and discover opportunities
+        to develop your knowledge, skills and career.
+    </p>
+</section>
+
+<!-- Dynamic Courses -->
+<section class="container pb-5">
+    <div class="row g-4">
+
+        {% for program in programs %}
+
+        <div class="col-md-4">
+            <div class="course-card">
+
+                <img src="{{ program.image.url }}"
+                     alt="{{ program.name }}">
+
+                <div class="course-content">
+
+                    <h3>{{ program.short_name }}</h3>
+
+                    <p>{{ program.description }}</p>
+
+                    {% if program.duration %}
+                        <p>
+                            <strong>Duration:</strong>
+                            {{ program.duration }}
+                        </p>
+                    {% endif %}
+
+                    <a href="/{{ program.slug }}/">
+                        Learn More
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center">
+            <h4>No academic programs available.</h4>
+            <p>Please add academic programs through Django Admin.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}
